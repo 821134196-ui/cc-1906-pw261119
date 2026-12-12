@@ -1,0 +1,44 @@
+[*]
+[*] GTKWave save file for median_stream
+[*] Usage: gtkwave build/tb_median_stream.vcd tools/median_stream.gtkw
+[*]
+[dumpfile] "build/tb_median_stream.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 260
+[signals_width] 200
+[sst_expanded] 1
+[sst_vpaned_height] 320
+
+@28
+tb_median_stream.clk
+tb_median_stream.rst_n
+@22
+tb_median_stream.cfg_win5
+tb_median_stream.cfg_pad_zero
+@200
+@28
+tb_median_stream.s_data[7:0]
+tb_median_stream.s_valid
+tb_median_stream.s_sof
+tb_median_stream.s_eol
+tb_median_stream.s_ready
+@200
+@28
+tb_median_stream.m_data[7:0]
+tb_median_stream.m_valid
+tb_median_stream.m_sof
+tb_median_stream.m_eol
+tb_median_stream.m_ready
+@200
+@28
+tb_median_stream.dut.state[1:0]
+tb_median_stream.dut.win5_l
+tb_median_stream.dut.padz_l
+@22
+tb_median_stream.dut.beat_cnt[15:0]
+tb_median_stream.dut.emit_cnt[15:0]
+tb_median_stream.dut.fifo_cnt[2:0]
+[pattern_trace] 1
+[pattern_trace] 0

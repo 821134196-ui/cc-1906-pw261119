@@ -1,0 +1,29 @@
+# Synthesis for median_stream
+# Usage: yosys -s synth/synth.ys
+#
+# Checks that the design elaborates to pure synthesisable logic, reports the
+# cell/area statistics, and verifies that no latches were inferred.
+
+read_verilog -sv rtl/median_stream.v
+hierarchy -check -top median_stream
+
+# Generic synthesis
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+# Clock/reset-aware checks
+select -assert-none t:$latch
+select -assert-none t:$dlatch
+check -assert
+
+stat
+stat -tech cmos
+
+# Emit a gate-level netlist for optional formal equivalence / P&R
+write_verilog -noattr -noexpr build/median_stream_netlist.v
